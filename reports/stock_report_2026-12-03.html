@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Stock Daily Briefing</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            page-break-after: always;
+        }
+
+        .header {
+            border-bottom: 3px solid #d32f2f;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .header .date {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Summary Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        thead {
+            background-color: #f9f9f9;
+            border-bottom: 2px solid #ddd;
+        }
+
+        th {
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Rankings */
+        .rank-top { background-color: #fff3e0; }
+        .rank-mid { background-color: #f5f5f5; }
+        .rank-bottom { background-color: #fafafa; }
+
+        .recommendation {
+            font-weight: 600;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 3px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .rec-top {
+            background-color: #d32f2f;
+            color: white;
+        }
+
+        .rec-mid {
+            background-color: #f57c00;
+            color: white;
+        }
+
+        .rec-bottom {
+            background-color: #757575;
+            color: white;
+        }
+
+        .return-positive {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .return-negative {
+            color: #c62828;
+            font-weight: 600;
+        }
+
+        .trend-up { color: #2e7d32; }
+        .trend-down { color: #c62828; }
+        .trend-sideway { color: #f57c00; }
+
+        /* Chart Section */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        /* Top Picks Section */
+        .picks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .pick-card {
+            background-color: #fff3e0;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .pick-ticker {
+            font-size: 18px;
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 8px;
+        }
+
+        .pick-reason {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .pick-metric {
+            font-size: 11px;
+            color: #888;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 8px 5px;
+            }
+            .picks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer {
+            font-size: 11px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>VN Stock Daily Briefing</h1>
+            <div class="date">2026-12-03 | Analysis of 2026-12-01 data</div>
+        </div>
+
+        <!-- Summary Table Section -->
+        <div class="section">
+            <div class="section-title">Market Summary - Top 10 Stocks</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">Rank</th>
+                        <th style="width: 60px;">Ticker</th>
+                        <th style="width: 90px;">Return 30D (%)</th>
+                        <th style="width: 90px;">Volatility (%)</th>
+                        <th style="width: 80px;">Trend</th>
+                        <th style="width: 100px;">Recommendation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="rank-top">
+                        <td>1</td>
+                        <td><strong>VIC</strong></td>
+                        <td><span class="return-positive">+5.99%</span></td>
+                        <td>2.32</td>
+                        <td><span class="trend-up">↑ Up</span></td>
+                        <td><span class="recommendation rec-top">Top Pick</span></td>
+                    </tr>
+                    <tr class="rank-top">
+                        <td>2</td>
+                        <td><strong>HPG</strong></td>
+                        <td><span class="return-negative">-4.02%</span></td>
+                        <td>1.57</td>
+                        <td><span class="trend-sideway">→ Sideway</span></td>
+                        <td><span class="recommendation rec-top">Top Pick</span></td>
+                    </tr>
+                    <tr class="rank-top">
+                        <td>3</td>
+                        <td><strong>MSN</strong></td>
+                        <td><span class="return-negative">-5.70%</span></td>
+                        <td>1.57</td>
+                        <td><span class="trend-sideway">→ Sideway</span></td>
+                        <td><span class="recommendation rec-top">Top Pick</span></td>
+                    </tr>
+                    <tr class="rank-mid">
+                        <td>4</td>
+                        <td><strong>VNM</strong></td>
+                        <td><span class="return-negative">-7.38%</span></td>
+                        <td>1.47</td>
+                        <td><span class="trend-sideway">→ Sideway</span></td>
+                        <td><span class="recommendation rec-mid">Watch</span></td>
+                    </tr>
+                    <tr class="rank-mid">
+                        <td>5</td>
+                        <td><strong>VHM</strong></td>
+                        <td><span class="return-negative">-4.53%</span></td>
+                        <td>2.39</td>
+                        <td><span class="trend-down">↓ Down</span></td>
+                        <td><span class="recommendation rec-mid">Watch</span></td>
+                    </tr>
+                    <tr class="rank-mid">
+                        <td>6</td>
+                        <td><strong>MBB</strong></td>
+                        <td><span class="return-negative">-6.50%</span></td>
+                        <td>1.56</td>
+                        <td><span class="trend-down">↓ Down</span></td>
+                        <td><span class="recommendation rec-mid">Watch</span></td>
+                    </tr>
+                    <tr class="rank-bottom">
+                        <td>7</td>
+                        <td><strong>VCB</strong></td>
+                        <td><span class="return-negative">-10.82%</span></td>
+                        <td>1.36</td>
+                        <td><span class="trend-down">↓ Down</span></td>
+                        <td><span class="recommendation rec-bottom">Hold</span></td>
+                    </tr>
+                    <tr class="rank-bottom">
+                        <td>8</td>
+                        <td><strong>BID</strong></td>
+                        <td><span class="return-negative">-11.44%</span></td>
+                        <td>1.46</td>
+                        <td><span class="trend-down">↓ Down</span></td>
+                        <td><span class="recommendation rec-bottom">Hold</span></td>
+                    </tr>
+                    <tr class="rank-bottom">
+                        <td>9</td>
+                        <td><strong>FPT</strong></td>
+                        <td><span class="return-negative">-20.56%</span></td>
+                        <td>1.99</td>
+                        <td><span class="trend-down">↓ Down</span></td>
+                        <td><span class="recommendation rec-bottom">Hold</span></td>
+                    </tr>
+                    <tr class="rank-bottom">
+                        <td>10</td>
+                        <td><strong>TCB</strong></td>
+                        <td><span class="return-negative">-37.21%</span></td>
+                        <td>3.77</td>
+                        <td><span class="trend-down">↓ Down</span></td>
+                        <td><span class="recommendation rec-bottom">Hold</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="section">
+            <div class="section-title">Performance Comparison (Last 30 Days, Normalized)</div>
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Top Picks Section -->
+        <div class="section">
+            <div class="section-title">Top Picks Today</div>
+            <div class="picks-grid">
+                <div class="pick-card">
+                    <div class="pick-ticker">VIC #1</div>
+                    <div class="pick-reason">
+                        Only positive return at +5.99%. Strong uptrend with controlled volatility suggests market confidence. Best risk-adjusted performance among tracked stocks.
+                    </div>
+                    <div class="pick-metric">Return: +5.99% | Trend: ↑ Up</div>
+                </div>
+
+                <div class="pick-card">
+                    <div class="pick-ticker">HPG #2</div>
+                    <div class="pick-reason">
+                        Minimal loss at -4.02% despite market downturn. Sideway trend with low volatility (1.57%) indicates stability. Good defensive choice for conservative investors.
+                    </div>
+                    <div class="pick-metric">Return: -4.02% | Volatility: 1.57%</div>
+                </div>
+
+                <div class="pick-card">
+                    <div class="pick-ticker">MSN #3</div>
+                    <div class="pick-reason">
+                        Modest decline of -5.70% with stable sideway movement. Similar risk profile to HPG. Watch for breakout signals; currently in consolidation phase.
+                    </div>
+                    <div class="pick-metric">Return: -5.70% | Trend: → Sideway</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>📊 Data as of 2026-12-01 | Analysis Date: 2026-12-03 | Source: VN Stock Data Pipeline</p>
+        </div>
+    </div>
+
+    <script>
+        // Chart data
+        const chartData = {
+            "VIC": [
+                {"date": "11-02", "value": 100.0},
+                {"date": "11-03", "value": 96.69},
+                {"date": "11-04", "value": 96.69},
+                {"date": "11-05", "value": 98.35},
+                {"date": "11-06", "value": 96.90},
+                {"date": "11-09", "value": 96.86},
+                {"date": "11-10", "value": 100.0},
+                {"date": "11-11", "value": 101.32},
+                {"date": "11-12", "value": 100.41},
+                {"date": "11-13", "value": 100.41},
+                {"date": "11-16", "value": 102.48},
+                {"date": "11-17", "value": 102.48},
+                {"date": "11-18", "value": 101.24},
+                {"date": "11-19", "value": 99.17},
+                {"date": "11-20", "value": 99.96},
+                {"date": "11-23", "value": 101.53},
+                {"date": "11-24", "value": 101.53},
+                {"date": "11-25", "value": 101.40},
+                {"date": "11-26", "value": 95.04},
+                {"date": "11-27", "value": 97.11},
+                {"date": "11-30", "value": 95.04},
+                {"date": "12-01", "value": 97.93}
+            ],
+            "HPG": [
+                {"date": "11-02", "value": 100.0},
+                {"date": "11-03", "value": 104.17},
+                {"date": "11-04", "value": 106.37},
+                {"date": "11-05", "value": 105.39},
+                {"date": "11-06", "value": 103.92},
+                {"date": "11-09", "value": 102.45},
+                {"date": "11-10", "value": 104.17},
+                {"date": "11-11", "value": 104.66},
+                {"date": "11-12", "value": 103.19},
+                {"date": "11-13", "value": 103.19},
+                {"date": "11-16", "value": 103.19},
+                {"date": "11-17", "value": 102.94},
+                {"date": "11-18", "value": 100.25},
+                {"date": "11-19", "value": 100.25},
+                {"date": "11-20", "value": 100.25},
+                {"date": "11-23", "value": 100.0},
+                {"date": "11-24", "value": 100.0},
+                {"date": "11-25", "value": 98.28},
+                {"date": "11-26", "value": 96.08},
+                {"date": "11-27", "value": 97.55},
+                {"date": "11-30", "value": 98.28},
+                {"date": "12-01", "value": 99.51}
+            ],
+            "MSN": [
+                {"date": "11-02", "value": 100.0},
+                {"date": "11-03", "value": 100.0},
+                {"date": "11-04", "value": 104.18},
+                {"date": "11-05", "value": 103.17},
+                {"date": "11-06", "value": 105.19},
+                {"date": "11-09", "value": 103.03},
+                {"date": "11-10", "value": 104.61},
+                {"date": "11-11", "value": 103.46},
+                {"date": "11-12", "value": 102.59},
+                {"date": "11-13", "value": 102.59},
+                {"date": "11-16", "value": 103.03},
+                {"date": "11-17", "value": 103.31},
+                {"date": "11-18", "value": 101.87},
+                {"date": "11-19", "value": 101.01},
+                {"date": "11-20", "value": 100.72},
+                {"date": "11-23", "value": 99.57},
+                {"date": "11-24", "value": 99.57},
+                {"date": "11-25", "value": 99.14},
+                {"date": "11-26", "value": 97.98},
+                {"date": "11-27", "value": 99.28},
+                {"date": "11-30", "value": 97.55},
+                {"date": "12-01", "value": 100.14}
+            ]
+        };
+
+        // Extract dates and values
+        const dates = chartData.VIC.map(d => d.date);
+        const vicValues = chartData.VIC.map(d => d.value);
+        const hpgValues = chartData.HPG.map(d => d.value);
+        const msnValues = chartData.MSN.map(d => d.value);
+
+        // Create chart
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: 'VIC',
+                        data: vicValues,
+                        borderColor: '#d32f2f',
+                        backgroundColor: 'rgba(211, 47, 47, 0.05)',
+                        tension: 0.4,
+                        borderWidth: 2.5,
+                        pointRadius: 2,
+                        pointBackgroundColor: '#d32f2f'
+                    },
+                    {
+                        label: 'HPG',
+                        data: hpgValues,
+                        borderColor: '#f57c00',
+                        backgroundColor: 'rgba(245, 124, 0, 0.05)',
+                        tension: 0.4,
+                        borderWidth: 2.5,
+                        pointRadius: 2,
+                        pointBackgroundColor: '#f57c00'
+                    },
+                    {
+                        label: 'MSN',
+                        data: msnValues,
+                        borderColor: '#1976d2',
+                        backgroundColor: 'rgba(25, 118, 210, 0.05)',
+                        tension: 0.4,
+                        borderWidth: 2.5,
+                        pointRadius: 2,
+                        pointBackgroundColor: '#1976d2'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            font: { size: 12 },
+                            usePointStyle: true,
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        padding: 10,
+                        titleFont: { size: 12 },
+                        bodyFont: { size: 11 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 93,
+                        max: 108,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toFixed(0);
+                            },
+                            font: { size: 11 }
+                        },
+                        grid: {
+                            drawBorder: false,
+                            color: 'rgba(0,0,0,0.05)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: { size: 11 }
+                        },
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
