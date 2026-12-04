@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Stock Daily Briefing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            page-break-after: avoid;
+        }
+        header {
+            margin-bottom: 30px;
+            border-bottom: 3px solid #0052CC;
+            padding-bottom: 15px;
+        }
+        h1 {
+            font-size: 28px;
+            color: #0052CC;
+            margin-bottom: 5px;
+        }
+        .date {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+        .summary-section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 18px;
+            color: #0052CC;
+            margin-bottom: 15px;
+            border-left: 4px solid #0052CC;
+            padding-left: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        th {
+            background: #f0f0f0;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background: #fafafa;
+        }
+        .positive {
+            color: #2ecc71;
+            font-weight: 600;
+        }
+        .negative {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        .neutral {
+            color: #f39c12;
+            font-weight: 600;
+        }
+        .up {
+            color: #2ecc71;
+        }
+        .down {
+            color: #e74c3c;
+        }
+        .recommendation {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2ecc71;
+            border-radius: 4px;
+        }
+        .recommendation h3 {
+            font-size: 16px;
+            color: #0052CC;
+            margin-bottom: 8px;
+        }
+        .recommendation p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+        .top-picks {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 VN Stock Daily Briefing</h1>
+            <div class="date">Report date: 2026-12-04</div>
+            <div class="date">Data as of: 2026-12-02 (10 stocks tracked)</div>
+        </header>
+
+        <div class="summary-section">
+            <h2>Performance Summary (30D)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticker</th>
+                        <th>Price</th>
+                        <th>Return 30D</th>
+                        <th>Volatility</th>
+                        <th>Trend</th>
+                        <th>Recommendation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>VNM</strong></td>
+                        <td>54.30</td>
+                        <td class="negative">-6.54%</td>
+                        <td>1.46%</td>
+                        <td class="up">Up</td>
+                        <td>✅ Consider</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MBB</strong></td>
+                        <td>18.55</td>
+                        <td class="negative">-6.78%</td>
+                        <td>1.56%</td>
+                        <td class="up">Up</td>
+                        <td>✅ Consider</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TCB</strong></td>
+                        <td>21.20</td>
+                        <td class="negative">-37.92%</td>
+                        <td>3.76%</td>
+                        <td class="up">Up</td>
+                        <td>✅ Consider</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VIC</strong></td>
+                        <td>237.70</td>
+                        <td class="positive">+2.06%</td>
+                        <td>2.31%</td>
+                        <td class="down">Down</td>
+                        <td>⚠️ Watch</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HPG</strong></td>
+                        <td>20.05</td>
+                        <td class="negative">-5.65%</td>
+                        <td>1.56%</td>
+                        <td class="down">Down</td>
+                        <td>⚠️ Watch</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MSN</strong></td>
+                        <td>68.20</td>
+                        <td class="negative">-7.71%</td>
+                        <td>1.57%</td>
+                        <td class="down">Down</td>
+                        <td>⚠️ Watch</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VHM</strong></td>
+                        <td>59.00</td>
+                        <td class="negative">-7.81%</td>
+                        <td>2.37%</td>
+                        <td class="down">Down</td>
+                        <td>⚠️ Watch</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FPT</strong></td>
+                        <td>45.10</td>
+                        <td class="negative">-21.43%</td>
+                        <td>1.98%</td>
+                        <td class="down">Down</td>
+                        <td>❌ Avoid</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BID</strong></td>
+                        <td>29.90</td>
+                        <td class="negative">-11.54%</td>
+                        <td>1.45%</td>
+                        <td class="down">Down</td>
+                        <td>❌ Avoid</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VCB</strong></td>
+                        <td>49.50</td>
+                        <td class="negative">-12.08%</td>
+                        <td>1.36%</td>
+                        <td class="down">Down</td>
+                        <td>❌ Avoid</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary-section">
+            <h2>Top Picks Today</h2>
+            <div class="top-picks">
+                <div class="recommendation">
+                    <h3>✅ Vinamilk (VNM)</h3>
+                    <p>Best risk-adjusted return. Low volatility (1.46%) despite recent pullback. Uptrend signals potential recovery ahead.</p>
+                </div>
+                <div class="recommendation">
+                    <h3>✅ Military Commercial Joint Stock Bank (MBB)</h3>
+                    <p>Strong uptrend momentum with controlled volatility (1.56%). Slight 30D decline presents entry opportunity for medium-term gains.</p>
+                </div>
+                <div class="recommendation">
+                    <h3>✅ Techcombank (TCB)</h3>
+                    <p>Positive trend reversal in choppy market. Despite sharp 30D decline (-37.92%), uptrend emergence warrants monitoring for bounce.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Disclaimer:</strong> This analysis is based on historical data only. Past performance does not guarantee future results. Always conduct your own research before making investment decisions.</p>
+            <p>Generated by VN Stock Analyst | Daily Pipeline</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "top_3": [
+    "VNM",
+    "MBB",
+    "TCB"
+  ],
+  "mid": [
+    "VIC",
+    "HPG",
+    "MSN",
+    "VHM"
+  ],
+  "bottom": [
+    "FPT",
+    "BID",
+    "VCB"
+  ],
+  "full_rank": {
+    "VNM": 16.95,
+    "MBB": 16.92,
+    "TCB": 3.77,
+    "VIC": 0.13,
+    "HPG": -2.73,
+    "MSN": -3.56,
+    "VHM": -3.84,
+    "FPT": -5.0,
+    "BID": -5.05,
+    "VCB": -5.24
+  }
+}
