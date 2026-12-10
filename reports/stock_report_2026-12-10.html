@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Stock Daily Briefing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        .date {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+        .summary-table th {
+            background: #f0f0f0;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+        .summary-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .summary-table tr:hover {
+            background: #f9f9f9;
+        }
+        .positive { color: #0caf00; font-weight: 600; }
+        .negative { color: #d9534f; font-weight: 600; }
+        .neutral { color: #999; }
+        .up { color: #0caf00; }
+        .down { color: #d9534f; }
+        .sideways { color: #999; }
+
+        .section {
+            margin: 30px 0;
+        }
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .picks {
+            display: grid;
+            gap: 15px;
+        }
+        .pick {
+            padding: 15px;
+            border-left: 4px solid #0084ff;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .pick-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .pick-price {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .pick-reason {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .category {
+            margin-bottom: 20px;
+        }
+        .category-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        .cat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #999;
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        @media print {
+            body { padding: 0; background: white; }
+            .container { box-shadow: none; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 VN Stock Daily Briefing</h1>
+        <div class="date">Ngày phân tích: 2026-12-10</div>
+
+        <div class="section">
+            <h2>📈 Tóm tắt 10 Mã</h2>
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Giá (₫)</th>
+                        <th>Return 30D</th>
+                        <th>Volatility</th>
+                        <th>Trend</th>
+                        <th>Vol Trend</th>
+                        <th>Khuyến nghị</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>VIC</strong></td>
+                        <td>238.5</td>
+                        <td class="negative">-1.0%</td>
+                        <td>2.25%</td>
+                        <td><span class="up">UP</span></td>
+                        <td>-59.7%</td>
+                        <td>✅ Xem xét</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MSN</strong></td>
+                        <td>67.0</td>
+                        <td class="negative">-9.7%</td>
+                        <td>1.54%</td>
+                        <td><span class="up">UP</span></td>
+                        <td>-49.2%</td>
+                        <td>✅ Xem xét</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VNM</strong></td>
+                        <td>54.9</td>
+                        <td class="negative">-5.7%</td>
+                        <td>1.43%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>-34.5%</td>
+                        <td>✅ Xem xét</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HPG</strong></td>
+                        <td>19.7</td>
+                        <td class="negative">-5.1%</td>
+                        <td>1.53%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>-39.4%</td>
+                        <td>⚠️ Theo dõi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MBB</strong></td>
+                        <td>18.4</td>
+                        <td class="negative">-6.3%</td>
+                        <td>1.52%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>-21.5%</td>
+                        <td>⚠️ Theo dõi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VCB</strong></td>
+                        <td>47.7</td>
+                        <td class="negative">-17.0%</td>
+                        <td>1.38%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>-29.1%</td>
+                        <td>⚠️ Theo dõi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FPT</strong></td>
+                        <td>47.9</td>
+                        <td class="negative">-11.4%</td>
+                        <td>1.97%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>+41.1%</td>
+                        <td>⚠️ Theo dõi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VHM</strong></td>
+                        <td>52.0</td>
+                        <td class="negative">-18.1%</td>
+                        <td>2.44%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>-4.1%</td>
+                        <td>❌ Chờ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BID</strong></td>
+                        <td>24.5</td>
+                        <td class="negative">-27.2%</td>
+                        <td>2.02%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>-21.3%</td>
+                        <td>❌ Chờ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TCB</strong></td>
+                        <td>20.9</td>
+                        <td class="negative">-6.6%</td>
+                        <td>3.67%</td>
+                        <td><span class="down">DOWN</span></td>
+                        <td>-13.6%</td>
+                        <td>❌ Chờ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>⭐ Top 3 Nên xem xét</h2>
+            <div class="picks">
+                <div class="pick">
+                    <div class="pick-title">1. VIC</div>
+                    <div class="pick-price">Giá: 238.5₫ | 30D: -1.0%</div>
+                    <div class="pick-reason">Duy nhất có lợi suất tích lũy dương (+8.3%). Xu hướng tăng với volatility vừa phải (2.25%). Điểm sáng của danh mục.</div>
+                </div>
+                <div class="pick">
+                    <div class="pick-title">2. MSN</div>
+                    <div class="pick-price">Giá: 67.0₫ | 30D: -9.7%</div>
+                    <div class="pick-reason">Duy nhất có xu hướng tăng bất chấp lỗ 30D (-9.7%). Volatility thấp (1.54%), có tiềm năng khôi phục.</div>
+                </div>
+                <div class="pick">
+                    <div class="pick-title">3. VNM</div>
+                    <div class="pick-price">Giá: 54.9₫ | 30D: -5.7%</div>
+                    <div class="pick-reason">Mất giá tối thiểu (-0.7%) với volatility thấp nhất (1.43%). Phòng ngự tốt khi thị trường yếu.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Phân loại</h2>
+            <div class="category">
+                <div class="category-title">✅ Nên xem xét (Top 3)</div>
+                <div class="cat-item"><span>VIC</span><span class="negative">-1.0%</span></div>
+                <div class="cat-item"><span>MSN</span><span class="negative">-9.7%</span></div>
+                <div class="cat-item"><span>VNM</span><span class="negative">-5.7%</span></div>
+            </div>
+            <div class="category">
+                <div class="category-title">⚠️ Theo dõi thêm</div>
+                <div class="cat-item"><span>HPG</span><span class="negative">-5.1%</span></div>
+                <div class="cat-item"><span>MBB</span><span class="negative">-6.3%</span></div>
+                <div class="cat-item"><span>VCB</span><span class="negative">-17.0%</span></div>
+                <div class="cat-item"><span>FPT</span><span class="negative">-11.4%</span></div>
+            </div>
+            <div class="category">
+                <div class="category-title">❌ Tránh / Chờ</div>
+                <div class="cat-item"><span>VHM</span><span class="negative">-18.1%</span></div>
+                <div class="cat-item"><span>BID</span><span class="negative">-27.2%</span></div>
+                <div class="cat-item"><span>TCB</span><span class="negative">-6.6%</span></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🔍 <strong>Ghi chú:</strong> Báo cáo dựa trên dữ liệu 113 ngày (từ 2026-07-06 đến 2026-12-09). Volatility thấp + Trend tăng + Return cao = Ưu tiên. Danh mục hiện đa số mã đang giảm, khuyến nghị theo dõi từng bước chứ không nên tăng vị thế mạnh.</p>
+            <p>⚠️ Disclaimer: Báo cáo này chỉ mang tính tham khảo. Quyết định đầu tư phải dựa trên phân tích kỹ lưỡng và quản lý rủi ro cá nhân.</p>
+        </div>
+    </div>
+</body>
+</html>
