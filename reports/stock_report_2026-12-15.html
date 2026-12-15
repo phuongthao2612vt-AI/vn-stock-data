@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Stock Daily Briefing</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+        
+        /* Chart section */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 20px;
+            background: #fafafa;
+            border-radius: 6px;
+            padding: 15px;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            background: #f0f2f5;
+            color: #333;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background: #fafafa;
+        }
+        
+        .ticker {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .positive {
+            color: #22c55e;
+            font-weight: 600;
+        }
+        .negative {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        .neutral {
+            color: #666;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-top {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .badge-mid {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .badge-avoid {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        /* Top picks */
+        .picks {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .pick-card {
+            border-left: 4px solid #667eea;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .pick-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .pick-content {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #f5f7fa;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            header {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 VN Stock Daily Briefing</h1>
+            <p class="date">Ngày 15/12/2026</p>
+        </header>
+        
+        <div class="content">
+            <!-- Chart -->
+            <section>
+                <h2>📈 So sánh hiệu suất 30 ngày (Chuẩn hóa = 100)</h2>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </section>
+            
+            <!-- Summary Table -->
+            <section>
+                <h2>📋 Bảng tóm tắt 10 mã</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Return 30D</th>
+                            <th>Volatility</th>
+                            <th>Trend</th>
+                            <th>Khuyến nghị</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="ticker">VNM</span></td>
+                            <td><span class="positive">+1.87%</span></td>
+                            <td>1.17%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-top">✅ Xem xét</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">VIC</span></td>
+                            <td><span class="negative">-1.21%</span></td>
+                            <td>2.10%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-top">✅ Xem xét</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">TCB</span></td>
+                            <td><span class="negative">-1.41%</span></td>
+                            <td>2.34%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-top">✅ Xem xét</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">MBB</span></td>
+                            <td><span class="negative">-3.68%</span></td>
+                            <td>1.25%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-mid">⚠️ Theo dõi</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">FPT</span></td>
+                            <td><span class="negative">-3.44%</span></td>
+                            <td>2.15%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-mid">⚠️ Theo dõi</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">HPG</span></td>
+                            <td><span class="negative">-5.94%</span></td>
+                            <td>1.30%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-mid">⚠️ Theo dõi</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">MSN</span></td>
+                            <td><span class="negative">-6.99%</span></td>
+                            <td>1.20%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-mid">⚠️ Theo dõi</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">VCB</span></td>
+                            <td><span class="negative">-10.15%</span></td>
+                            <td>1.49%</td>
+                            <td class="neutral">→ Ngang</td>
+                            <td><span class="badge badge-avoid">❌ Tránh</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">VHM</span></td>
+                            <td><span class="negative">-7.52%</span></td>
+                            <td>2.89%</td>
+                            <td class="neutral">↓ Giảm</td>
+                            <td><span class="badge badge-avoid">❌ Tránh</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="ticker">BID</span></td>
+                            <td><span class="negative">-23.22%</span></td>
+                            <td>3.58%</td>
+                            <td class="neutral">↓ Giảm</td>
+                            <td><span class="badge badge-avoid">❌ Tránh</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- Top Picks -->
+            <section>
+                <h2>⭐ Top Picks hôm nay</h2>
+                <div class="picks">
+                    <div class="pick-card">
+                        <div class="pick-title">✅ VNM (Vinamilk)</div>
+                        <div class="pick-content">
+                            VNM là mã duy nhất tăng giá trong 30 ngày qua (+1.87%), thể hiện sức mạnh tương đối so với thị trường. Volatility cực thấp (1.17%) cho thấy rủi ro nhỏ, rất phù hợp cho nhà đầu tư thận trọng hoặc xây dựng danh mục cân bằng.
+                        </div>
+                    </div>
+                    <div class="pick-card">
+                        <div class="pick-title">⚠️ VIC (Vingroup)</div>
+                        <div class="pick-content">
+                            VIC giảm nhẹ (-1.21%) nhưng vẫn duy trì xu hướng bền vững với volatility vừa phải (2.1%). Giá hiện tại có thể là cơ hội vào khi thị trường ổn định, nên theo dõi tín hiệu phục hồi.
+                        </div>
+                    </div>
+                    <div class="pick-card">
+                        <div class="pick-title">⚠️ TCB (Techcombank)</div>
+                        <div class="pick-content">
+                            TCB giảm hơi (-1.41%) với volatility cao hơn (2.34%), nhưng vẫn trong mức chấp nhận được. Có thể cân nhắc tích lũy từng phần khi thị trường cho cơ hội, đặc biệt nếu có hỗ trợ từ cơ sở hạ tầng tài chính.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Báo cáo này được tạo tự động bằng phân tích dữ liệu định lượng. Không phải lời khuyên đầu tư.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Chart data
+        const chartData = {"BID": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 97.95, 96.05, 96.52, 94.94, 95.1, 95.1, 94.15, 91.94, 92.73, 95.42, 95.42, 94.47, 93.52, 94.47, 80.09, 77.41, 77.41, 78.2, 77.41, 76.78]}, "FPT": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 98.18, 95.04, 92.51, 91.09, 94.84, 94.84, 93.22, 90.08, 90.28, 93.72, 92.31, 91.3, 92.31, 94.74, 94.74, 96.86, 96.86, 97.77, 96.36, 96.56]}, "HPG": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 99.76, 97.15, 97.15, 97.15, 96.91, 96.91, 95.25, 93.11, 94.54, 95.25, 96.44, 95.25, 95.49, 95.01, 95.01, 93.59, 93.59, 95.96, 94.06, 94.06]}, "MBB": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 99.74, 98.95, 98.42, 96.05, 95.26, 95.26, 95.26, 93.16, 95.79, 96.32, 98.42, 97.63, 96.58, 97.37, 97.37, 97.11, 97.11, 96.58, 95.53, 96.32]}, "MSN": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 100.28, 98.88, 98.04, 97.76, 96.64, 96.64, 96.22, 95.1, 96.36, 94.69, 97.2, 95.38, 93.71, 94.55, 94.55, 93.71, 93.71, 94.97, 93.71, 93.01]}, "TCB": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 99.3, 97.42, 96.71, 99.53, 97.42, 97.42, 97.18, 92.25, 94.6, 95.54, 101.41, 99.53, 98.59, 100.47, 100.47, 97.89, 97.89, 98.83, 98.59, 98.59]}, "VCB": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 97.93, 95.49, 95.49, 94.36, 94.55, 94.55, 93.98, 92.01, 92.48, 93.42, 94.55, 93.05, 92.48, 93.61, 93.61, 89.66, 89.66, 91.45, 90.23, 89.85]}, "VHM": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 98.88, 97.28, 96.64, 96.64, 98.4, 98.4, 97.76, 94.4, 94.56, 93.12, 94.4, 94.4, 88.0, 88.0, 88.0, 83.2, 83.2, 88.0, 87.84, 92.48]}, "VIC": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 100.0, 98.79, 96.77, 97.54, 99.07, 99.07, 98.95, 92.74, 94.76, 92.74, 95.56, 95.85, 95.16, 95.16, 95.16, 96.17, 96.17, 99.8, 99.8, 98.79]}, "VNM": {"dates": ["11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14"], "values": [100.0, 99.25, 97.01, 95.34, 95.9, 97.57, 97.57, 97.95, 98.32, 97.95, 100.75, 100.75, 101.31, 102.99, 101.68, 101.68, 102.43, 102.43, 101.68, 101.68, 101.87]}};
+        
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const colors = {{
+            'VNM': '#22c55e',
+            'VIC': '#3b82f6',
+            'TCB': '#f59e0b',
+            'MBB': '#8b5cf6',
+            'FPT': '#ec4899',
+            'HPG': '#06b6d4',
+            'MSN': '#6366f1',
+            'VCB': '#f97316',
+            'VHM': '#64748b',
+            'BID': '#dc2626'
+        }};
+        
+        const datasets = Object.entries(chartData).map(([ticker, data]) => {{
+            return {{
+                label: ticker,
+                data: data.values,
+                borderColor: colors[ticker],
+                backgroundColor: colors[ticker] + '10',
+                tension: 0.3,
+                fill: false,
+                pointRadius: 2,
+                pointBackgroundColor: colors[ticker],
+                borderWidth: 2
+            }};
+        }});
+        
+        new Chart(ctx, {{
+            type: 'line',
+            data: {{
+                labels: chartData[Object.keys(chartData)[0]].dates,
+                datasets: datasets
+            }},
+            options: {{
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {{
+                    legend: {{
+                        position: 'bottom',
+                        labels: {{
+                            font: {{ size: 12 }},
+                            padding: 15
+                        }}
+                    }}
+                }},
+                scales: {{
+                    y: {{
+                        beginAtZero: false,
+                        min: 90,
+                        max: 110,
+                        ticks: {{
+                            font: {{ size: 11 }}
+                        }}
+                    }},
+                    x: {{
+                        ticks: {{
+                            font: {{ size: 11 }}
+                        }}
+                    }}
+                }}
+            }}
+        }});
+    </script>
+</body>
+</html>
