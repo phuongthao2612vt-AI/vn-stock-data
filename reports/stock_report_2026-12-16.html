@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VN Stock Daily Briefing</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 40px;
+            page-break-after: avoid;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 14px;
+        }
+        .summary-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .summary-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .summary-table tr:hover {
+            background: #f9f9f9;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+        .top-picks {
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+        .pick-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #2c3e50;
+            border-radius: 4px;
+        }
+        .pick-item strong {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .pick-item p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .footer {
+            font-size: 11px;
+            color: #999;
+            margin-top: 30px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VN Stock Daily Briefing</h1>
+        <div class="subtitle">📊 2026-12-16 | Phân tích 10 mã chính trên HoSE</div>
+
+        <h2 style="font-size: 18px; margin: 25px 0 15px 0;">📈 Tóm tắt 10 mã</h2>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th style="text-align:right">Return 30D</th>
+                    <th style="text-align:right">Volatility</th>
+                    <th style="text-align:center">Trend</th>
+                    <th>Khuyến nghị</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+        <td><strong>VIC</strong></td>
+        <td style="text-align:right">+3.0%</td>
+        <td style="text-align:right">2.24</td>
+        <td style="text-align:center">→</td>
+        <td>✅ Xem xét</td>
+    </tr>
+<tr>
+        <td><strong>TCB</strong></td>
+        <td style="text-align:right">-3.9%</td>
+        <td style="text-align:right">3.61</td>
+        <td style="text-align:center">→</td>
+        <td>✅ Xem xét</td>
+    </tr>
+<tr>
+        <td><strong>MBB</strong></td>
+        <td style="text-align:right">-4.7%</td>
+        <td style="text-align:right">1.50</td>
+        <td style="text-align:center">→</td>
+        <td>✅ Xem xét</td>
+    </tr>
+<tr>
+        <td><strong>VHM</strong></td>
+        <td style="text-align:right">-8.2%</td>
+        <td style="text-align:right">2.52</td>
+        <td style="text-align:center">→</td>
+        <td>⚠️ Theo dõi</td>
+    </tr>
+<tr>
+        <td><strong>VNM</strong></td>
+        <td style="text-align:right">-4.7%</td>
+        <td style="text-align:right">1.41</td>
+        <td style="text-align:center">→</td>
+        <td>⚠️ Theo dõi</td>
+    </tr>
+<tr>
+        <td><strong>FPT</strong></td>
+        <td style="text-align:right">-9.7%</td>
+        <td style="text-align:right">1.95</td>
+        <td style="text-align:center">→</td>
+        <td>⚠️ Theo dõi</td>
+    </tr>
+<tr>
+        <td><strong>HPG</strong></td>
+        <td style="text-align:right">-7.6%</td>
+        <td style="text-align:right">1.54</td>
+        <td style="text-align:center">→</td>
+        <td>⚠️ Theo dõi</td>
+    </tr>
+<tr>
+        <td><strong>MSN</strong></td>
+        <td style="text-align:right">-8.0%</td>
+        <td style="text-align:right">1.53</td>
+        <td style="text-align:center">→</td>
+        <td>❌ Tránh</td>
+    </tr>
+<tr>
+        <td><strong>VCB</strong></td>
+        <td style="text-align:right">-13.3%</td>
+        <td style="text-align:right">1.38</td>
+        <td style="text-align:center">→</td>
+        <td>❌ Tránh</td>
+    </tr>
+<tr>
+        <td><strong>BID</strong></td>
+        <td style="text-align:right">-23.6%</td>
+        <td style="text-align:right">2.00</td>
+        <td style="text-align:center">→</td>
+        <td>❌ Tránh</td>
+    </tr>
+            </tbody>
+        </table>
+
+        <h2 style="font-size: 18px; margin: 25px 0 15px 0;">🎯 Top picks hôm nay</h2>
+        <div class="top-picks">
+            <div class="pick-item">
+                <strong>1. VIC — ✅ <strong>Nên xem xét</strong></strong>
+                <p>Duy nhất có return dương 30 ngày (+3%). Trend ổn định, giữ được giá trị tốt nhất.</p>
+            </div>
+            <div class="pick-item">
+                <strong>2. TCB — ✅ <strong>Nên xem xét</strong></strong>
+                <p>Mất giá nhưng mới bắt đầu ổn định. Có thể xem xét mua dần để xây dựng vị thế.</p>
+            </div>
+            <div class="pick-item">
+                <strong>3. MBB — ✅ <strong>Nên xem xét</strong></strong>
+                <p>Volatility thấp, mất giá nhưng ổn định. Phù hợp với nhà đầu tư thận trọng.</p>
+            </div>
+        </div>
+
+        <h2 style="font-size: 18px; margin: 25px 0 15px 0;">📋 Danh sách đầy đủ</h2>
+        <div class="top-picks">
+            <div class="pick-item">
+                <strong>VHM & VNM — ⚠️ <strong>Theo dõi thêm</strong></strong>
+                <p>Volatility cao hơn trung bình (2.52%), chưa rõ hướng. Chờ tín hiệu mạnh hơn. | Ổn định nhất thị trường, mất giá nhẹ. Thích hợp để chờ cơ hội tốt.</p>
+            </div>
+            <div class="pick-item">
+                <strong>FPT & HPG — ⚠️ <strong>Theo dõi thêm</strong></strong>
+                <p>Thị trường yếu, nhưng volume trend dương. Có dấu hiệu phục hồi, chờ xác nhận. | Volatility thấp nhưng mất giá -13.2%. Chờ dấu hiệu đảo chiều.</p>
+            </div>
+            <div class="pick-item">
+                <strong>MSN, VCB & BID — ❌ <strong>Tránh / Chờ</strong></strong>
+                <p>Mất giá gần 8% trong 30 ngày. Momentum yếu, chưa phù hợp để mua.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Phân tích được tạo tự động bởi VN Stock Daily Analyst | Ngày: 2026-12-16
+        </div>
+    </div>
+</body>
+</html>
