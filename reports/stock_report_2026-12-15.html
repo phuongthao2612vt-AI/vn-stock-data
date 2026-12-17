@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Stock Daily Briefing</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { color: #1a4d7a; margin-bottom: 5px; font-size: 28px; }
+        .date { color: #666; font-size: 14px; margin-bottom: 20px; }
+        .metrics-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+        .metrics-table th { background: #2c5aa0; color: white; padding: 10px; text-align: left; }
+        .metrics-table td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .metrics-table tr:nth-child(even) { background: #f9f9f9; }
+        .positive { color: #28a745; font-weight: bold; }
+        .negative { color: #dc3545; font-weight: bold; }
+        .neutral { color: #666; }
+        .chart-container { margin: 30px 0; border: 1px solid #ddd; padding: 15px; border-radius: 6px; height: 300px; }
+        h2 { color: #1a4d7a; margin-top: 30px; margin-bottom: 15px; font-size: 18px; }
+        .picks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .pick-card { border: 2px solid #28a745; border-radius: 6px; padding: 15px; background: #f0f9f4; }
+        .pick-card h3 { color: #28a745; margin-bottom: 8px; font-size: 16px; }
+        .pick-card .ticker { font-weight: bold; color: #1a4d7a; }
+        .pick-card p { color: #333; font-size: 13px; line-height: 1.5; margin: 5px 0; }
+        .pick-card .metrics-line { font-size: 12px; color: #666; margin: 3px 0; }
+        .warning-card { border: 2px solid #ffc107; border-radius: 6px; padding: 15px; background: #fff8e1; margin-bottom: 20px; }
+        .warning-card h3 { color: #ff9800; margin-bottom: 10px; }
+        .watch-list { font-size: 12px; }
+        .watch-item { padding: 8px; margin: 5px 0; background: white; border-left: 3px solid #ffc107; padding-left: 10px; }
+        .avoid-list { font-size: 12px; }
+        .avoid-item { padding: 8px; margin: 5px 0; background: white; border-left: 3px solid #dc3545; padding-left: 10px; }
+        footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #999; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 VN Stock Daily Briefing</h1>
+        <div class="date">📅 2026-12-15</div>
+
+        <h2>📈 Performance Comparison (Top 3)</h2>
+        <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+        </div>
+
+        <h2>✅ Top Picks Hôm Nay</h2>
+        <div class="picks-grid">
+            <div class="pick-card">
+                <h3>#1 VIC</h3>
+                <div class="metrics-line">
+                    30D Return: <span class="positive">+2.99%</span>
+                </div>
+                <div class="metrics-line">
+                    Volatility: <span class="neutral">2.25%</span> | Trend: ↑ Tăng
+                </div>
+                <p>
+                    Mã này có xu hướng tăng mạnh. Nhà đầu tư có thể xem xét chốt lời từng phần hoặc giữ vị thế.
+                </p>
+            </div>
+            <div class="pick-card">
+                <h3>#2 MSN</h3>
+                <div class="metrics-line">
+                    30D Return: <span class="negative">-8.02%</span>
+                </div>
+                <div class="metrics-line">
+                    Volatility: <span class="neutral">1.53%</span> | Trend: ↑ Tăng
+                </div>
+                <p>
+                    Mã này ổn định với volatility thấp. Thích hợp cho nhà đầu tư bảo thủ.
+                </p>
+            </div>
+            <div class="pick-card">
+                <h3>#3 VNM</h3>
+                <div class="metrics-line">
+                    30D Return: <span class="negative">-4.70%</span>
+                </div>
+                <div class="metrics-line">
+                    Volatility: <span class="neutral">1.42%</span> | Trend: ↓ Giảm
+                </div>
+                <p>
+                    Mã này ổn định với volatility thấp. Thích hợp cho nhà đầu tư bảo thủ.
+                </p>
+            </div>
+        </div>
+
+        <div class="warning-card">
+            <h3>⚠️ Theo dõi thêm (Tiềm năng trung bình)</h3>
+            <div class="watch-list">
+                <div class="watch-item"><strong>MBB</strong>: 30D -4.68% | Vol 1.51% | ↓ Giảm</div>
+                <div class="watch-item"><strong>HPG</strong>: 30D -7.60% | Vol 1.54% | ↓ Giảm</div>
+                <div class="watch-item"><strong>VCB</strong>: 30D -13.32% | Vol 1.38% | ↓ Giảm</div>
+                <div class="watch-item"><strong>FPT</strong>: 30D -9.65% | Vol 1.96% | ↓ Giảm</div>
+            </div>
+        </div>
+
+        <h2>❌ Tránh / Chờ (Tiềm năng thấp)</h2>
+        <div class="avoid-list">
+            <div class="avoid-item"><strong>VHM</strong>: 30D -8.23% | Vol 2.53% | ↓ Giảm</div>
+            <div class="avoid-item"><strong>BID</strong>: 30D -23.57% | Vol 2.01% | ↓ Giảm</div>
+            <div class="avoid-item"><strong>TCB</strong>: 30D -3.89% | Vol 3.62% | ↓ Giảm</div>
+        </div>
+
+        <h2>📊 Toàn Bộ 10 Mã</h2>
+        <table class="metrics-table">
+            <thead>
+                <tr>
+                    <th>Mã CK</th>
+                    <th>Return 30D</th>
+                    <th>Return Full</th>
+                    <th>Volatility</th>
+                    <th>Trend</th>
+                    <th>Giá Hiện Tại</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>VIC</strong></td>
+                    <td class="positive">+2.99%</td>
+                    <td class="positive">+9.40%</td>
+                    <td>2.25%</td>
+                    <td>↑ Tăng</td>
+                    <td>241.00đ</td>
+                </tr>
+                <tr>
+                    <td><strong>MSN</strong></td>
+                    <td class="negative">-8.02%</td>
+                    <td class="negative">-5.67%</td>
+                    <td>1.53%</td>
+                    <td>↑ Tăng</td>
+                    <td>66.50đ</td>
+                </tr>
+                <tr>
+                    <td><strong>VNM</strong></td>
+                    <td class="negative">-4.70%</td>
+                    <td class="negative">-1.08%</td>
+                    <td>1.42%</td>
+                    <td>↓ Giảm</td>
+                    <td>54.70đ</td>
+                </tr>
+                <tr>
+                    <td><strong>MBB</strong></td>
+                    <td class="negative">-4.68%</td>
+                    <td class="negative">-16.59%</td>
+                    <td>1.51%</td>
+                    <td>↓ Giảm</td>
+                    <td>18.35đ</td>
+                </tr>
+                <tr>
+                    <td><strong>HPG</strong></td>
+                    <td class="negative">-7.60%</td>
+                    <td class="negative">-13.20%</td>
+                    <td>1.54%</td>
+                    <td>↓ Giảm</td>
+                    <td>20.05đ</td>
+                </tr>
+                <tr>
+                    <td><strong>VCB</strong></td>
+                    <td class="negative">-13.32%</td>
+                    <td class="negative">-22.39%</td>
+                    <td>1.38%</td>
+                    <td>↓ Giảm</td>
+                    <td>47.50đ</td>
+                </tr>
+                <tr>
+                    <td><strong>FPT</strong></td>
+                    <td class="negative">-9.65%</td>
+                    <td class="negative">-26.61%</td>
+                    <td>1.96%</td>
+                    <td>↓ Giảm</td>
+                    <td>48.70đ</td>
+                </tr>
+                <tr>
+                    <td><strong>VHM</strong></td>
+                    <td class="negative">-8.23%</td>
+                    <td class="negative">-24.72%</td>
+                    <td>2.53%</td>
+                    <td>↓ Giảm</td>
+                    <td>58.00đ</td>
+                </tr>
+                <tr>
+                    <td><strong>BID</strong></td>
+                    <td class="negative">-23.57%</td>
+                    <td class="negative">-35.92%</td>
+                    <td>2.01%</td>
+                    <td>↓ Giảm</td>
+                    <td>24.80đ</td>
+                </tr>
+                <tr>
+                    <td><strong>TCB</strong></td>
+                    <td class="negative">-3.89%</td>
+                    <td class="negative">-37.78%</td>
+                    <td>3.62%</td>
+                    <td>↓ Giảm</td>
+                    <td>21.00đ</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <footer>
+            <p>Report được tạo tự động. Dữ liệu từ VCI. Không phải lời khuyên đầu tư.</p>
+        </footer>
+    </div>
+
+    <script>
+        const chartData = {
+            "VIC": [106.22,108.03,106.45,106.4,109.85,111.3,110.3,110.3,112.57,112.57,111.21,108.94,109.8,111.53,111.53,111.39,104.4,106.67,104.4,107.58,107.9,107.13,107.13,107.13,108.26,108.26,112.35,112.35,111.21,109.4],
+            "MSN": [102.55,101.56,103.55,101.42,102.98,101.84,100.99,100.99,101.42,101.7,100.28,99.43,99.15,98.01,98.01,97.59,96.45,97.73,96.03,98.58,96.74,95.04,95.89,95.89,95.04,95.04,96.31,95.04,94.33,94.33],
+            "VNM": [103.8,103.98,104.52,102.89,104.7,98.55,98.01,96.93,96.93,96.2,94.03,92.41,92.95,94.58,94.58,94.94,95.3,94.94,97.65,97.65,98.19,99.82,98.55,98.55,99.28,99.28,98.55,98.55,98.73,98.92],
+        };
+
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: Math.max(...Object.values(chartData).map(d => d.length))}, (_, i) => i + 1),
+                datasets: [
+                    {label: 'VIC', data: chartData.VIC || [], borderColor: '#28a745', borderWidth: 2, tension: 0.3},
+                    {label: 'VNM', data: chartData.VNM || [], borderColor: '#2c5aa0', borderWidth: 2, tension: 0.3},
+                    {label: 'MSN', data: chartData.MSN || [], borderColor: '#ff9800', borderWidth: 2, tension: 0.3}
+                ].filter(d => d.data.length > 0)
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {position: 'top'},
+                    title: {display: false}
+                },
+                scales: {
+                    y: {title: {display: true, text: 'Normalized Price (Base = 100)'}}
+                }
+            }
+        });
+    </script>
+</body>
+</html>
