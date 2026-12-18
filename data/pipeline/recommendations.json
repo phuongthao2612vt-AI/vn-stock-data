@@ -1,0 +1,232 @@
+{
+  "top_picks": [
+    "VNM",
+    "VIC",
+    "FPT"
+  ],
+  "watch_list": [
+    "TCB",
+    "MBB",
+    "HPG",
+    "MSN"
+  ],
+  "avoid": [
+    "VHM",
+    "VCB",
+    "BID"
+  ],
+  "all_metrics": {
+    "BID": {
+      "return_full": -36.56,
+      "return_30d": -22.43,
+      "volatility": 2.0,
+      "trend": 0.01,
+      "volume_trend": -27.56,
+      "latest_close": 24.55,
+      "latest_date": "2026-12-16"
+    },
+    "FPT": {
+      "return_full": -28.04,
+      "return_30d": -3.34,
+      "volatility": 1.96,
+      "trend": 0.03,
+      "volume_trend": 22.22,
+      "latest_close": 47.75,
+      "latest_date": "2026-12-16"
+    },
+    "HPG": {
+      "return_full": -13.85,
+      "return_30d": -5.46,
+      "volatility": 1.54,
+      "trend": 0.03,
+      "volume_trend": -35.18,
+      "latest_close": 19.9,
+      "latest_date": "2026-12-16"
+    },
+    "MBB": {
+      "return_full": -17.05,
+      "return_30d": -3.95,
+      "volatility": 1.5,
+      "trend": -0.03,
+      "volume_trend": -59.56,
+      "latest_close": 18.25,
+      "latest_date": "2026-12-16"
+    },
+    "MSN": {
+      "return_full": -5.67,
+      "return_30d": -6.99,
+      "volatility": 1.53,
+      "trend": -0.14,
+      "volume_trend": -53.22,
+      "latest_close": 66.5,
+      "latest_date": "2026-12-16"
+    },
+    "TCB": {
+      "return_full": -38.52,
+      "return_30d": -2.58,
+      "volatility": 3.61,
+      "trend": -0.0,
+      "volume_trend": -58.16,
+      "latest_close": 20.75,
+      "latest_date": "2026-12-16"
+    },
+    "VCB": {
+      "return_full": -22.79,
+      "return_30d": -11.18,
+      "volatility": 1.38,
+      "trend": -0.09,
+      "volume_trend": -15.44,
+      "latest_close": 47.25,
+      "latest_date": "2026-12-16"
+    },
+    "VHM": {
+      "return_full": -26.02,
+      "return_30d": -8.8,
+      "volatility": 2.52,
+      "trend": 1.06,
+      "volume_trend": -0.55,
+      "latest_close": 57.0,
+      "latest_date": "2026-12-16"
+    },
+    "VIC": {
+      "return_full": 10.53,
+      "return_30d": -1.81,
+      "volatility": 2.24,
+      "trend": 0.63,
+      "volume_trend": -61.67,
+      "latest_close": 243.5,
+      "latest_date": "2026-12-16"
+    },
+    "VNM": {
+      "return_full": -2.71,
+      "return_30d": 0.37,
+      "volatility": 1.42,
+      "trend": -0.13,
+      "volume_trend": -55.17,
+      "latest_close": 53.8,
+      "latest_date": "2026-12-16"
+    }
+  },
+  "ranked_list": [
+    [
+      "VNM",
+      {
+        "return_full": -2.71,
+        "return_30d": 0.37,
+        "volatility": 1.42,
+        "trend": -0.13,
+        "volume_trend": -55.17,
+        "latest_close": 53.8,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "VIC",
+      {
+        "return_full": 10.53,
+        "return_30d": -1.81,
+        "volatility": 2.24,
+        "trend": 0.63,
+        "volume_trend": -61.67,
+        "latest_close": 243.5,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "FPT",
+      {
+        "return_full": -28.04,
+        "return_30d": -3.34,
+        "volatility": 1.96,
+        "trend": 0.03,
+        "volume_trend": 22.22,
+        "latest_close": 47.75,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "TCB",
+      {
+        "return_full": -38.52,
+        "return_30d": -2.58,
+        "volatility": 3.61,
+        "trend": -0.0,
+        "volume_trend": -58.16,
+        "latest_close": 20.75,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "MBB",
+      {
+        "return_full": -17.05,
+        "return_30d": -3.95,
+        "volatility": 1.5,
+        "trend": -0.03,
+        "volume_trend": -59.56,
+        "latest_close": 18.25,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "HPG",
+      {
+        "return_full": -13.85,
+        "return_30d": -5.46,
+        "volatility": 1.54,
+        "trend": 0.03,
+        "volume_trend": -35.18,
+        "latest_close": 19.9,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "MSN",
+      {
+        "return_full": -5.67,
+        "return_30d": -6.99,
+        "volatility": 1.53,
+        "trend": -0.14,
+        "volume_trend": -53.22,
+        "latest_close": 66.5,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "VHM",
+      {
+        "return_full": -26.02,
+        "return_30d": -8.8,
+        "volatility": 2.52,
+        "trend": 1.06,
+        "volume_trend": -0.55,
+        "latest_close": 57.0,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "VCB",
+      {
+        "return_full": -22.79,
+        "return_30d": -11.18,
+        "volatility": 1.38,
+        "trend": -0.09,
+        "volume_trend": -15.44,
+        "latest_close": 47.25,
+        "latest_date": "2026-12-16"
+      }
+    ],
+    [
+      "BID",
+      {
+        "return_full": -36.56,
+        "return_30d": -22.43,
+        "volatility": 2.0,
+        "trend": 0.01,
+        "volume_trend": -27.56,
+        "latest_close": 24.55,
+        "latest_date": "2026-12-16"
+      }
+    ]
+  ]
+}
