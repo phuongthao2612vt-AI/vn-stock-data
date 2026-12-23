@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Stock Daily Briefing</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+
+        .summary-card.top { border-left-color: #27ae60; }
+        .summary-card.mid { border-left-color: #f39c12; }
+        .summary-card.bottom { border-left-color: #e74c3c; }
+
+        .summary-label { font-size: 12px; color: #7f8c8d; text-transform: uppercase; margin-bottom: 5px; }
+        .summary-value { font-size: 18px; font-weight: bold; }
+
+        .table-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tr:hover { background: #f8f9fa; }
+
+        .ticker {
+            font-weight: bold;
+            color: #2980b9;
+        }
+
+        .positive { color: #27ae60; font-weight: 500; }
+        .negative { color: #e74c3c; font-weight: 500; }
+        .neutral { color: #95a5a6; }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .picks-section {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .pick-item {
+            margin-bottom: 15px;
+        }
+
+        .pick-item:last-child { margin-bottom: 0; }
+
+        .pick-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .pick-reason {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .footer {
+            font-size: 11px;
+            color: #95a5a6;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        @media print {
+            body { background: white; }
+            .container { max-width: 100%; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 VN Stock Daily Briefing</h1>
+            <div class="meta">
+                <strong>Ngày báo cáo:</strong> 2026-12-23 |
+                <strong>Data mới nhất:</strong> 2026-12-21 |
+                <strong>Số mã theo dõi:</strong> 10
+            </div>
+        </header>
+
+        <div class="summary-row">
+            <div class="summary-card top">
+                <div class="summary-label">✅ Nên xem xét (Top 3)</div>
+                <div class="summary-value">3 mã</div>
+            </div>
+            <div class="summary-card mid">
+                <div class="summary-label">⚠️ Theo dõi thêm (Mid)</div>
+                <div class="summary-value">4 mã</div>
+            </div>
+            <div class="summary-card bottom">
+                <div class="summary-label">❌ Tránh / chờ (Bottom)</div>
+                <div class="summary-value">3 mã</div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="section-title">📊 Bảng tóm tắt 10 mã</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th style="text-align: right;">Giá (VND)</th>
+                        <th style="text-align: right;">Return 30D (%)</th>
+                        <th style="text-align: right;">Volatility (%)</th>
+                        <th>Trend</th>
+                        <th>Khuyến nghị</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ticker">VIC</td>
+                        <td style="text-align: right;">243.5</td>
+                        <td style="text-align: right;" class="positive">+0.62</td>
+                        <td style="text-align: right;">2.22</td>
+                        <td>📈 UP</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">VNM</td>
+                        <td style="text-align: right;">53.7</td>
+                        <td style="text-align: right;" class="negative">-7.25</td>
+                        <td style="text-align: right;">1.47</td>
+                        <td>📉 DOWN</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">FPT</td>
+                        <td style="text-align: right;">47.05</td>
+                        <td style="text-align: right;" class="negative">-7.56</td>
+                        <td style="text-align: right;">1.94</td>
+                        <td>📉 DOWN</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">HPG</td>
+                        <td style="text-align: right;">19.35</td>
+                        <td style="text-align: right;" class="negative">-8.94</td>
+                        <td style="text-align: right;">1.53</td>
+                        <td>📉 DOWN</td>
+                        <td>⚠️</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">MBB</td>
+                        <td style="text-align: right;">17.35</td>
+                        <td style="text-align: right;" class="negative">-10.57</td>
+                        <td style="text-align: right;">1.5</td>
+                        <td>📉 DOWN</td>
+                        <td>⚠️</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">TCB</td>
+                        <td style="text-align: right;">19.45</td>
+                        <td style="text-align: right;" class="negative">-11.59</td>
+                        <td style="text-align: right;">3.58</td>
+                        <td>📉 DOWN</td>
+                        <td>⚠️</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">MSN</td>
+                        <td style="text-align: right;">63.0</td>
+                        <td style="text-align: right;" class="negative">-13.22</td>
+                        <td style="text-align: right;">1.55</td>
+                        <td>📉 DOWN</td>
+                        <td>⚠️</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">VHM</td>
+                        <td style="text-align: right;">53.4</td>
+                        <td style="text-align: right;" class="negative">-13.87</td>
+                        <td style="text-align: right;">2.51</td>
+                        <td>📉 DOWN</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">VCB</td>
+                        <td style="text-align: right;">45.3</td>
+                        <td style="text-align: right;" class="negative">-15.8</td>
+                        <td style="text-align: right;">1.38</td>
+                        <td>📉 DOWN</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td class="ticker">BID</td>
+                        <td style="text-align: right;">24.1</td>
+                        <td style="text-align: right;" class="negative">-25.16</td>
+                        <td style="text-align: right;">2.0</td>
+                        <td>📉 DOWN</td>
+                        <td>❌</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="picks-section">
+            <div class="section-title">🏆 Top Picks Hôm Nay</div>
+            <div class="pick-item">
+                <div class="pick-title">1. VIC — 243.5 VND</div>
+                <div class="pick-reason">VIC là mã duy nhất với return 30D dương (+0.62%) và trend UP. Mặc dù volatility cao hơn (2.22%), nhưng đây là điểm tích cực nhất giữa thị trường suy yếu hôm nay.</div>
+            </div>
+            <div class="pick-item">
+                <div class="pick-title">2. VNM — 53.7 VND</div>
+                <div class="pick-reason">VNM có volatility thấp (1.47%) nhất thị trường, là điểm mạnh cho nhà đầu tư tìm kiếm ổn định. Return 30D âm nhưng vẫn tốt hơn hầu hết các mã khác.</div>
+            </div>
+            <div class="pick-item">
+                <div class="pick-title">3. FPT — 47.05 VND</div>
+                <div class="pick-reason">FPT với volatility 1.94% cũng thuộc nhóm ổn định. Volume trend dương (+2.99%) cho thấy dòng tiền đang quay trở lại. Dùng để hold và chờ điểm phục hồi.</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>⚠️ Lưu ý:</strong> Báo cáo này chỉ mục đích thông tin, không phải lời khuyên đầu tư.
+            Thị trường hiện tại suy yếu (phần lớn mã âm), nên cân nhắc kỹ trước khi quyết định.
+        </div>
+    </div>
+</body>
+</html>
