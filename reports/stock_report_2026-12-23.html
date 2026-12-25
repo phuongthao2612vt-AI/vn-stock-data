@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Stock Daily Briefing - 2026-12-23</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { font-size: 24px; margin-bottom: 10px; color: #1a1a1a; }
+        .subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+        .chart-container { margin: 20px 0; position: relative; height: 300px; background: #fafafa; padding: 15px; border-radius: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+        thead { background: #f0f0f0; }
+        th { padding: 10px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f9f9f9; }
+        .positive { color: #2ecc71; font-weight: 600; }
+        .negative { color: #e74c3c; font-weight: 600; }
+        .neutral { color: #7f8c8d; }
+        .recommendation { padding: 15px; border-radius: 6px; margin: 15px 0; }
+        .recommend-yes { background: #d4edda; border-left: 4px solid #2ecc71; }
+        .recommend-watch { background: #fff3cd; border-left: 4px solid #f39c12; }
+        .recommend-no { background: #f8d7da; border-left: 4px solid #e74c3c; }
+        h2 { font-size: 16px; margin-top: 20px; margin-bottom: 10px; color: #1a1a1a; }
+        .ticker-box { 
+            margin: 10px 0; padding: 12px; 
+            border-radius: 4px; 
+            border-left: 3px solid #3498db;
+        }
+        .ticker-box strong { font-size: 14px; }
+        .ticker-box p { font-size: 12px; color: #555; margin-top: 5px; line-height: 1.4; }
+        .volatility { 
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+        .vol-low { background: #d4edda; color: #155724; }
+        .vol-mid { background: #fff3cd; color: #856404; }
+        .vol-high { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VN Stock Daily Briefing</h1>
+        <div class="subtitle">📊 2026-12-23 | Phân tích 10 mã cấp 1</div>
+        
+        <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+        </div>
+        
+        <h2>📈 Bảng Tóm Tắt</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ticker</th>
+                    <th>Giá</th>
+                    <th>Return 30D</th>
+                    <th>Volatility</th>
+                    <th>Trend</th>
+                    <th>Vol Trend</th>
+                    <th>Khuyến Nghị</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>VNM</strong></td>
+                    <td>54.5</td>
+                    <td class="positive">+4.21%</td>
+                    <td><span class="volatility vol-low">1.39%</span></td>
+                    <td>➡️ sideway</td>
+                    <td>+10.13%</td>
+                    <td>✅ Nên xem</td>
+                </tr>
+                <tr>
+                    <td><strong>FPT</strong></td>
+                    <td>47.35</td>
+                    <td class="positive">+1.07%</td>
+                    <td><span class="volatility vol-mid">1.68%</span></td>
+                    <td>📈 up</td>
+                    <td>-22.54%</td>
+                    <td>✅ Nên xem</td>
+                </tr>
+                <tr>
+                    <td><strong>VIC</strong></td>
+                    <td>240.2</td>
+                    <td class="negative">-2.24%</td>
+                    <td><span class="volatility vol-mid">1.91%</span></td>
+                    <td>📈 up</td>
+                    <td>-13.55%</td>
+                    <td>✅ Nên xem</td>
+                </tr>
+                <tr>
+                    <td><strong>MBB</strong></td>
+                    <td>17.6</td>
+                    <td class="negative">-2.76%</td>
+                    <td><span class="volatility vol-low">1.22%</span></td>
+                    <td>➡️ sideway</td>
+                    <td>+15.96%</td>
+                    <td>⚠️ Theo dõi</td>
+                </tr>
+                <tr>
+                    <td><strong>HPG</strong></td>
+                    <td>18.9</td>
+                    <td class="negative">-7.35%</td>
+                    <td><span class="volatility vol-low">1.27%</span></td>
+                    <td>➡️ sideway</td>
+                    <td>+14.14%</td>
+                    <td>⚠️ Theo dõi</td>
+                </tr>
+                <tr>
+                    <td><strong>TCB</strong></td>
+                    <td>19.15</td>
+                    <td class="negative">-7.71%</td>
+                    <td><span class="volatility vol-mid">2.18%</span></td>
+                    <td>➡️ sideway</td>
+                    <td>+2.02%</td>
+                    <td>⚠️ Theo dõi</td>
+                </tr>
+                <tr>
+                    <td><strong>MSN</strong></td>
+                    <td>63.1</td>
+                    <td class="negative">-8.68%</td>
+                    <td><span class="volatility vol-low">1.31%</span></td>
+                    <td>📉 down</td>
+                    <td>+6.79%</td>
+                    <td>⚠️ Theo dõi</td>
+                </tr>
+                <tr>
+                    <td><strong>VCB</strong></td>
+                    <td>45.0</td>
+                    <td class="negative">-10.54%</td>
+                    <td><span class="volatility vol-low">1.37%</span></td>
+                    <td>📉 down</td>
+                    <td>+49.34%</td>
+                    <td>❌ Tránh</td>
+                </tr>
+                <tr>
+                    <td><strong>VHM</strong></td>
+                    <td>51.7</td>
+                    <td class="negative">-15.93%</td>
+                    <td><span class="volatility vol-high">2.8%</span></td>
+                    <td>📉 down</td>
+                    <td>-10.01%</td>
+                    <td>❌ Tránh</td>
+                </tr>
+                <tr>
+                    <td><strong>BID</strong></td>
+                    <td>23.15</td>
+                    <td class="negative">-23.09%</td>
+                    <td><span class="volatility vol-high">3.46%</span></td>
+                    <td>📉 down</td>
+                    <td>+15.11%</td>
+                    <td>❌ Tránh</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>🎯 Top 3 - Nên Xem Xét</h2>
+        <div class="recommendation recommend-yes">
+            <div class="ticker-box">
+                <strong>1. VNM - 54.5</strong>
+                <span class="volatility vol-low">Volatility: 1.39%</span>
+                <p>VNM là duy nhất có lợi suất dương (+4.21%) trong 30 ngày. Với volatility thấp (1.39%), đây là lựa chọn an toàn với tăng trưởng thực tế.</p>
+            </div>
+        </div>
+        <div class="recommendation recommend-yes">
+            <div class="ticker-box">
+                <strong>2. FPT - 47.35</strong>
+                <span class="volatility vol-mid">Volatility: 1.68%</span>
+                <p>FPT có xu hướng tăng (up trend) và lợi suất dương (+1.07%). Mặc dù lợi suất nhỏ, nhưng có động lực tăng trưởng và volatility tương đối ổn định.</p>
+            </div>
+        </div>
+        <div class="recommendation recommend-yes">
+            <div class="ticker-box">
+                <strong>3. VIC - 240.2</strong>
+                <span class="volatility vol-mid">Volatility: 1.91%</span>
+                <p>VIC đang có xu hướng tăng (up trend) sau một giai đoạn điều chỉnh (-2.24%). Đây là cơ hội phục hồi, với volatility vừa phải (1.91%).</p>
+            </div>
+        </div>
+        
+        <h2>⚠️ Theo Dõi Thêm</h2>
+        <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Các mã này có cơ cấu rủi ro/lợi nhuận trung bình. Thích hợp cho nhà đầu tư thận trọng hoặc dùng để định vị dài hạn.</p>
+        <div class="ticker-box" style="border-left-color: #f39c12;">
+            <strong>MBB - 17.6</strong> | Return: -2.76% | Trend: sideway
+            <span class="volatility vol-low">Vol: 1.22%</span>
+        </div>
+        <div class="ticker-box" style="border-left-color: #f39c12;">
+            <strong>HPG - 18.9</strong> | Return: -7.35% | Trend: sideway
+            <span class="volatility vol-low">Vol: 1.27%</span>
+        </div>
+        <div class="ticker-box" style="border-left-color: #f39c12;">
+            <strong>TCB - 19.15</strong> | Return: -7.71% | Trend: sideway
+            <span class="volatility vol-mid">Vol: 2.18%</span>
+        </div>
+        <div class="ticker-box" style="border-left-color: #f39c12;">
+            <strong>MSN - 63.1</strong> | Return: -8.68% | Trend: down
+            <span class="volatility vol-low">Vol: 1.31%</span>
+        </div>
+        
+        <h2>❌ Tránh / Chờ</h2>
+        <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Các mã này có lợi suất âm hoặc xu hướng giảm trong 30 ngày. Nên chờ tín hiệu phục hồi rõ ràng trước khi vào.</p>
+        <div class="ticker-box" style="border-left-color: #e74c3c;">
+            <strong>VCB - 45.0</strong> | Return: -10.54% | Trend: down
+            <span class="volatility vol-low">Vol: 1.37%</span>
+        </div>
+        <div class="ticker-box" style="border-left-color: #e74c3c;">
+            <strong>VHM - 51.7</strong> | Return: -15.93% | Trend: down
+            <span class="volatility vol-high">Vol: 2.8%</span>
+        </div>
+        <div class="ticker-box" style="border-left-color: #e74c3c;">
+            <strong>BID - 23.15</strong> | Return: -23.09% | Trend: down
+            <span class="volatility vol-high">Vol: 3.46%</span>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; font-size: 12px; color: #999;">
+            <p>⏰ Cập nhật: 2026-12-23 | 📊 Dữ liệu: 30 ngày gần nhất | 🔍 Phương pháp: Return 30D + Volatility + Trend Analysis</p>
+        </div>
+    </div>
+    
+    <script>
+        const chartConfig = {
+            type: 'line',
+            data: {
+                labels: ["11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23"],
+                datasets: [
+                    {
+                        label: 'VNM',
+                        data: [100.0, 100.0, 100.38240917782026, 100.76481835564056, 100.38240917782026, 103.2504780114723, 103.2504780114723, 103.82409177820269, 105.5449330783939, 104.20650095602295, 104.20650095602295, 104.97131931166348, 104.97131931166348, 104.20650095602295, 104.20650095602295, 104.39770554493309, 104.58891013384321, 102.868068833652, 99.04397705544933, 99.4263862332696, 102.67686424474189, 103.05927342256214, 104.20650095602295],
+                        borderColor: '#2ecc71',
+                        backgroundColor: '#2ecc7133',
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'FPT',
+                        data: [100.0, 100.0, 98.2924226254002, 94.98399146211312, 95.1974386339381, 98.82604055496263, 97.33191035218783, 96.26467449306297, 97.33191035218783, 99.89327641408751, 99.89327641408751, 102.13447171824974, 102.13447171824974, 103.0949839914621, 101.6008537886873, 101.81430096051227, 103.94877267876201, 101.92102454642476, 101.92102454642476, 100.42689434364993, 100.42689434364993, 102.02774813233724, 101.06723585912488],
+                        borderColor: '#3498db',
+                        backgroundColor: '#3498db33',
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'VIC',
+                        data: [100.0, 100.0, 99.87789987789989, 93.61009361009361, 95.64509564509565, 93.61009361009361, 96.45909645909646, 96.74399674399675, 96.05209605209606, 96.05209605209606, 96.05209605209606, 97.06959706959707, 97.06959706959707, 100.73260073260073, 100.73260073260073, 99.71509971509973, 98.08709808709808, 99.10459910459912, 99.22669922669924, 98.9010989010989, 99.10459910459912, 99.10459910459912, 97.76149776149776],
+                        borderColor: '#e74c3c',
+                        backgroundColor: '#e74c3c33',
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'MBB',
+                        data: [100.0, 100.0, 100.0, 97.79005524861877, 100.55248618784529, 101.10497237569061, 103.31491712707181, 102.48618784530386, 101.38121546961325, 102.20994475138122, 102.20994475138122, 101.93370165745854, 101.93370165745854, 101.38121546961325, 100.27624309392264, 101.10497237569061, 101.38121546961325, 100.82872928176793, 99.72375690607734, 98.06629834254143, 95.85635359116023, 96.68508287292818, 97.23756906077348],
+                        borderColor: '#f39c12',
+                        backgroundColor: '#f39c1233',
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'HPG',
+                        data: [100.0, 100.0, 98.28431372549021, 96.07843137254903, 97.54901960784314, 98.28431372549021, 99.50980392156865, 98.28431372549021, 98.5294117647059, 98.03921568627452, 98.03921568627452, 96.56862745098039, 96.56862745098039, 99.01960784313727, 97.05882352941177, 97.05882352941177, 98.28431372549021, 97.54901960784314, 97.54901960784314, 97.05882352941177, 94.85294117647061, 94.36274509803923, 92.64705882352942],
+                        borderColor: '#9b59b6',
+                        backgroundColor: '#9b59b633',
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 2
+                    },
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'So sánh Performance - Top 5 (Normalized = 100 tại ngày đầu)',
+                        font: { size: 14 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 70,
+                        max: 110,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toFixed(0);
+                            }
+                        }
+                    }
+                }
+            }
+        };
+        
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, chartConfig);
+    </script>
+</body>
+</html>
